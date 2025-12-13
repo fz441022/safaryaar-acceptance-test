@@ -1,11 +1,11 @@
-print("🔵 Checking Price filter...")
+print("🔵 Testing origin filter...")
 
 try:
-    price_filter = wait.until(
-        EC.presence_of_element_located((By.XPATH, "//label[contains(text(),'قیمت')]"))
+    origin_filter = wait.until(
+        EC.presence_of_element_located((By.XPATH, "//label[contains(text(),'تهران')]"))
     )
-    assert price_filter.is_displayed()
-    print("✅ Price filter exists")
+    assert origin_filter.is_displayed()
+    print("✅ Origin filter exists")
 
 except:
-    raise AssertionError("❌ Price filter not found")
+    raise AssertionError("❌ Origin filter not found")
