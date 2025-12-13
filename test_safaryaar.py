@@ -1,21 +1,29 @@
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.chrome.service import Service
-from webdriver_manager.chrome import ChromeDriverManager
+name: Selenium Acceptance Test
 
-def test_site_is_opening():
-    options = Options()
-    options.add_argument("--headless")
-    options.add_argument("--no-sandbox")
-    options.add_argument("--disable-dev-shm-usage")
+on:
+  push:
+    branches: [ main ]
 
-    driver = webdriver.Chrome(
-        service=Service(ChromeDriverManager().install()),
-        options=options
-    )
+jobs:
+  test:
+    runs-on: ubuntu-latest
 
-    driver.get("https://example.com")
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
 
-    assert "Example Domain" in driver.title
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
 
-    driver.quit()
+      - name: Install dependencies
+        run: |
+          pip install selenium webdriver-manager
+
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Run Selenium test
+        run: |
+          python test_safaryaar.py
