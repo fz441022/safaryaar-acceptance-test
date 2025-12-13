@@ -1,27 +1,17 @@
-name: Selenium Acceptance Test
 
-on:
-  push:
-    branches:
-      - main
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
+wait = WebDriverWait(driver, 15)
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+print("🔵 Checking Airline filter...")
 
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.10'
+try:
+    airline_filter = wait.until(
+        EC.presence_of_element_located((By.XPATH, "//label[contains(text(),'ایرلاین')]"))
+    )
+    assert airline_filter.is_displayed()
+    print("✅ Airline filter exists")
 
-      - name: Install dependencies
-        run: |
-          pip install selenium webdriver-manager
-
-      - name: Run test
-        run: |
-          python test_safaryaar.py
+except:
+    raise AssertionError("❌ Airline filter not found")
