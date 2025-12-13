@@ -1,18 +1,27 @@
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+name: Selenium Acceptance Test
 
-wait = WebDriverWait(driver, 20)
+on:
+  push:
+    branches:
+      - main
 
-print("🔵 Opening Georgia tour page...")
-driver.get("https://safaryaar.com/tour/georgia")
-time.sleep(5)
+jobs:
+  test:
+    runs-on: ubuntu-latest
 
-# ---------- 5. Filter: price ----------
-print("🔵 Checking price filter...")
-price_filter = wait.until(EC.element_to_be_clickable(
-    (By.XPATH, "//label[contains(text(),'قیمت')]")
-))
-price_filter.click()
-print("✅ Price filter can be clicked")
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
 
-print("🎉 Georgia tour acceptance test passed!")
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install selenium webdriver-manager
+
+      - name: Run test
+        run: |
+          python test_safaryaar.py
