@@ -2,7 +2,8 @@ name: Selenium Acceptance Test
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   test:
@@ -21,9 +22,6 @@ jobs:
         run: |
           pip install selenium webdriver-manager
 
-      - name: Install Chrome
-        uses: browser-actions/setup-chrome@v1
-
-      - name: Run Selenium test
+      - name: Run test
         run: |
           python test_safaryaar.py
