@@ -1,29 +1,17 @@
-name: Selenium Acceptance Test
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+import time
 
-on:
-  push:
-    branches: [ main ]
+options = Options()
+options.add_argument("--headless")
+options.add_argument("--no-sandbox")
+options.add_argument("--disable-dev-shm-usage")
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
+driver = webdriver.Chrome(options=options)
 
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v3
+driver.get("https://safaryaar.com/")
+time.sleep(5)
 
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.10'
+print("Safaryaar opened successfully")
 
-      - name: Install dependencies
-        run: |
-          pip install selenium webdriver-manager
-
-      - name: Install Chrome
-        uses: browser-actions/setup-chrome@v1
-
-      - name: Run Selenium test
-        run: |
-          python test_safaryaar.py
+driver.quit(
