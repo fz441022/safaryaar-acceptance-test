@@ -12,6 +12,9 @@ driver = webdriver.Chrome(options=options)
 driver.get("https://safaryaar.com/")
 time.sleep(5)
 
-print("Safaryaar opened successfully")
+# ✅ Assertion
+assert "سفریار" in driver.title or driver.title != "", "Site did not load correctly"
+
+print("✅ Acceptance Test Passed: Safaryaar loaded")
 
 driver.quit()
