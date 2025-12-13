@@ -1,20 +1,27 @@
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.chrome.options import Options
-from webdriver_manager.chrome import ChromeDriverManager
+name: Selenium Acceptance Test
 
-options = Options()
-options.add_argument("--headless")
-options.add_argument("--no-sandbox")
-options.add_argument("--disable-dev-shm-usage")
+on:
+  push:
+    branches:
+      - main
 
-driver = webdriver.Chrome(
-    service=Service(ChromeDriverManager().install()),
-    options=options
-)
+jobs:
+  test:
+    runs-on: ubuntu-latest
 
-driver.get("https://safaryaar.com/tour/georgia")
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
 
-assert "گرجستان" in driver.page_source
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
 
-driver.quit()
+      - name: Install dependencies
+        run: |
+          pip install selenium webdriver-manager
+
+      - name: Run test
+        run: |
+          python test_safaryaar.py
