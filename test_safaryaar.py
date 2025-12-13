@@ -1,28 +1,16 @@
-from selenium import webdriver
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.common.by import By
-import time
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
-options = Options()
-options.add_argument("--headless")
-options.add_argument("--no-sandbox")
-options.add_argument("--disable-dev-shm-usage")
+wait = WebDriverWait(driver, 15)
 
-driver = webdriver.Chrome(options=options)
+print("🔵 Checking Airline filter...")
 
-print("🔵 Opening Safaryaar website...")
-driver.get("https://safaryaar.com/")
-time.sleep(5)
+try:
+    airline_filter = wait.until(
+        EC.presence_of_element_located((By.XPATH, "//label[contains(text(),'ایرلاین')]"))
+    )
+    assert airline_filter.is_displayed()
+    print("✅ Airline filter exists")
 
-# ✅ Acceptance Check 1: Page title
-assert driver.title != "", "❌ Page title is empty"
-print("✅ Page title check passed")
-
-# ✅ Acceptance Check 2: Search input exists
-inputs = driver.find_elements(By.TAG_NAME, "input")
-assert len(inputs) > 0, "❌ No input fields found on page"
-print("✅ Search input exists")
-
-print("🎉 ACCEPTANCE TEST PASSED: Safaryaar homepage works correctly")
-
-driver.quit()
+except:
+    raise AssertionError("❌ Airline filter not found")
