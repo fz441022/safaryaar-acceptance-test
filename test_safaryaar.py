@@ -1,17 +1,11 @@
-
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-
-wait = WebDriverWait(driver, 15)
-
-print("🔵 Checking Airline filter...")
+print("🔵 Checking Price filter...")
 
 try:
-    airline_filter = wait.until(
-        EC.presence_of_element_located((By.XPATH, "//label[contains(text(),'ایرلاین')]"))
+    price_filter = wait.until(
+        EC.presence_of_element_located((By.XPATH, "//label[contains(text(),'قیمت')]"))
     )
-    assert airline_filter.is_displayed()
-    print("✅ Airline filter exists")
+    assert price_filter.is_displayed()
+    print("✅ Price filter exists")
 
 except:
-    raise AssertionError("❌ Airline filter not found")
+    raise AssertionError("❌ Price filter not found")
